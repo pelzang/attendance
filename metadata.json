@@ -1,0 +1,5 @@
+{
+  "name": "Teacher Attendance System",
+  "description": "A secure, real-time attendance tracking system for teachers with GPS verification and admin management.",
+  "requestFramePermissions": ["geolocation"]
+}

@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Represents a teacher or admin in the system.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string", "description": "Full name of the teacher" },
+        "email": { "type": "string", "description": "Email address" },
+        "role": { "type": "string", "enum": ["teacher", "admin"], "description": "User role" },
+        "teacherId": { "type": "string", "description": "Unique teacher identification number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Represents a daily attendance record for a teacher.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Reference to User UID" },
+        "teacherName": { "type": "string", "description": "Denormalized teacher name" },
+        "date": { "type": "string", "description": "YYYY-MM-DD format" },
+        "signInTime": { "type": "string", "format": "date-time", "description": "Time of sign in" },
+        "signOutTime": { "type": "string", "format": "date-time", "description": "Time of sign out" },
+        "status": { "type": "string", "enum": ["present", "absent", "late"], "description": "Attendance status" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "isLate": { "type": "boolean", "description": "Whether the sign in was after 9:15 AM" }
+      },
+      "required": ["userId", "date", "signInTime"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/attendance/{attendanceId}": {
+      "schema": "Attendance",
+      "description": "Daily attendance records"
+    }
+  }
+}
